@@ -12,6 +12,25 @@ function field(formData, name) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
+// Log only an allowlisted reason and HTTP status, never the provider body,
+// credentials, addresses, or information submitted through the contact form.
+function emailFailure(error) {
+  const statusValue = error?.response?.status ?? error?.statusCode ?? error?.status;
+  const status = typeof statusValue === 'number' && Number.isInteger(statusValue) &&
+    statusValue >= 400 && statusValue <= 599 ? statusValue : null;
+  const detail = [
+    typeof error === 'string' ? error : null,
+    error?.message, error?.error, error?.response?.data?.error,
+    error?.response?.data?.message, error?.response?.body?.error,
+  ].filter((value) => typeof value === 'string').join(' ').slice(0, 2000);
+  if (/\b(from address|from email|sender|sending domain|from field)\b/i.test(detail)) return { status, reason: 'sender' };
+  if (/\b(verification|verify your|account|subscription|credits?|balance|trial)\b/i.test(detail)) return { status, reason: 'account' };
+  if (status === 401 || status === 403 || /\b(api[ -]?key|unauthorized|authentication|permission|access denied)\b/i.test(detail)) return { status, reason: 'authorization' };
+  if (status === 429 || /\b(rate limit|too many requests)\b/i.test(detail)) return { status, reason: 'rate-limit' };
+  if (/\b(timeout|timed out|econnreset|enotfound|network)\b/i.test(detail)) return { status, reason: 'network' };
+  return { status, reason: 'unclassified' };
+}
+
 export async function sendEmail(_previousState, formData) {
   const firstName = field(formData, 'firstname');
   const lastName = field(formData, 'lastname');
@@ -55,10 +74,13 @@ export async function sendEmail(_previousState, formData) {
         message,
       ].join('\n'),
     });
-    if (response?.success === true) return { status: 'sent' };
-    console.error('Contact form: email provider did not accept the message.');
-  } catch {
-    console.error('Contact form: email provider request failed.');
+    if (response?.success === true) {
+      console.info('Contact form: email provider accepted the message.');
+      return { status: 'sent' };
+    }
+    console.error('Contact form: email provider did not accept the message.', emailFailure(response));
+  } catch (error) {
+    console.error('Contact form: email provider request failed.', emailFailure(error));
   }
   return { status: 'unavailable' };
 }
