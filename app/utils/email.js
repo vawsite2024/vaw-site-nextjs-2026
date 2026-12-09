@@ -42,7 +42,7 @@ export async function sendEmail(_previousState, formData) {
     const response = await provider.Email.Send({
       ...(from ? { from } : {}),
       subject: 'vaw site contact form',
-      to: 'vaw.site.2024@gmail.com',
+      to: 'ValleyAllergyAndWellness@outlook.com',
       fromName: 'Valley Allergy + Wellness',
       replyTo: email,
       bodyType: 'Plain',
