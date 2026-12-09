@@ -110,9 +110,10 @@ export default function Footer() {
           </div>
           <div className="flex flex-col text-sm mt-10 mx-auto md:ml-0">
             <h3 className="font2 text-lg text-white">Appointments</h3>
-            <p className="mt-2">By appointment only, Thursdays and Fridays.</p>
+            <p className="mt-2">Thursdays and Fridays, by appointment only.</p>
             <p className="mt-1">
-              <a className="underline hover:text-color4" href="tel:+12097518676">Call</a>
+              Please{" "}
+              <a className="underline hover:text-color4" href="tel:+12097518676">call</a>
               {" or "}
               <a className="underline hover:text-color4" href="sms:+12097518676">text</a>
               {" (209) 751-8676 to schedule."}
