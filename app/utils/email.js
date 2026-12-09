@@ -60,7 +60,7 @@ export async function sendEmail(_previousState, formData) {
     const from = process.env.ELASTIC_EMAIL_FROM?.trim();
     const response = await provider.Email.Send({
       ...(from ? { from } : {}),
-      subject: 'vaw site contact form',
+      subject: 'New Website Inquiry | Valley Allergy + Wellness',
       to: 'ValleyAllergyAndWellness@outlook.com',
       fromName: 'Valley Allergy + Wellness',
       replyTo: email,
