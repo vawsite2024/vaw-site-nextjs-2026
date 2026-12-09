@@ -109,25 +109,14 @@ export default function Footer() {
             </div>
           </div>
           <div className="flex flex-col text-sm mt-10 mx-auto md:ml-0">
-            <h3 className="font2 text-lg text-white">Business Hours</h3>
-            <p className="text-xs uppercase bg-white text-color1 w-36 text-center rounded-xl font-bold px-1">
-              appointment only
+            <h3 className="font2 text-lg text-white">Appointments</h3>
+            <p className="mt-2">By appointment only, Thursdays and Fridays.</p>
+            <p className="mt-1">
+              <a className="underline hover:text-color4" href="tel:+12097518676">Call</a>
+              {" or "}
+              <a className="underline hover:text-color4" href="sms:+12097518676">text</a>
+              {" (209) 751-8676 to schedule."}
             </p>
-            <div className="my-2">
-              <p>Tuesday & Thursday, 9AM-1PM</p>
-              <p>Wednesday & Friday, 9AM-5PM</p>
-            </div>
-            <p className="text-xs italic">
-              Weekend appointments available upon request.
-            </p>
-            <button className="mt-2 px-1 rounded-2xl border border-3 border-white bg-color1 text-white text-sm text-center hover:bg-white hover:border-color1 hover:text-color1 ease-in-out duration-200">
-              <Link
-                href="https://squareup.com/appointments/book/k5xabxhqoc83g2/L5QGYQW5FHNP6/start"
-                target="_blank"
-              >
-                BOOK YOUR APPOINTMENT TODAY
-              </Link>
-            </button>
           </div>
         </div>
       </section>

@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import {useEffect, useState} from 'react';
+import {useFormState, useFormStatus} from 'react-dom';
 import {CldImage} from 'next-cloudinary';
 import {
 	Description,
@@ -15,7 +17,32 @@ import {
 import {ChevronDownIcon} from '@heroicons/react/20/solid';
 import clsx from 'clsx';
 
+const blankFields = {
+	firstname: '', lastname: '', email: '', phone: '', message: '', services: 'Free Consult Call',
+};
+
+function SubmitButton() {
+	const {pending} = useFormStatus();
+	return (
+		<Button
+			type='submit'
+			disabled={pending}
+			className='rounded bg-color1 py-2 px-4 text-sm text-white hover:bg-color3 ease-in-out duration-200 disabled:opacity-60'>
+			{pending ? 'Sending…' : 'Let’s get well!'}
+		</Button>
+	);
+}
+
 export default function ContactPage({sendEmail}) {
+	const [state, formAction] = useFormState(sendEmail, {status: 'idle'});
+	const [fields, setFields] = useState(blankFields);
+	useEffect(() => {
+		if (state.status === 'sent') setFields(blankFields);
+	}, [state]);
+	function updateField(event) {
+		const {name, value} = event.target;
+		setFields((current) => ({...current, [name]: value}));
+	}
 	return (
 		<main className='flex flex-col'>
 			<section className='p-5 lg:p-10 bg-[url(https://res.cloudinary.com/dx97fht5v/image/upload/v1728055039/AdobeStock_85532144_fuq6m0.jpg)]'>
@@ -33,7 +60,7 @@ export default function ContactPage({sendEmail}) {
 						, you can contact us by filling out the form below.
 					</p>
 				</div>
-				<form action={sendEmail}>
+				<form action={formAction}>
 					<Fieldset className='space-y-6 rounded-xl bg-white/5 p-6 sm:p-10 max-w-screen-md mx-auto'>
 						<div className='flex flex-col md:flex-row md:space-x-5'>
 							<Field className='md:w-1/2'>
@@ -44,6 +71,9 @@ export default function ContactPage({sendEmail}) {
 									type='text'
 									id='firstname'
 									name='firstname'
+									value={fields.firstname}
+									onChange={updateField}
+									maxLength={100}
 									placeholder='First Name'
 									required
 									className={clsx(
@@ -60,6 +90,9 @@ export default function ContactPage({sendEmail}) {
 									type='text'
 									id='lastname'
 									name='lastname'
+									value={fields.lastname}
+									onChange={updateField}
+									maxLength={100}
 									placeholder='Last Name'
 									required
 									className={clsx(
@@ -77,6 +110,9 @@ export default function ContactPage({sendEmail}) {
 								type='email'
 								id='email'
 								name='email'
+								value={fields.email}
+								onChange={updateField}
+								maxLength={254}
 								placeholder='email@yourdomain.com'
 								required
 								className={clsx(
@@ -93,6 +129,9 @@ export default function ContactPage({sendEmail}) {
 								type='text'
 								id='phone'
 								name='phone'
+								value={fields.phone}
+								onChange={updateField}
+								maxLength={50}
 								placeholder='209-123-4567'
 								className={clsx(
 									'mt-3 block w-full rounded-lg border-none bg-white/5 py-1.5 px-3 text-sm/6 text-white',
@@ -111,6 +150,9 @@ export default function ContactPage({sendEmail}) {
 							<Textarea
 								id='message'
 								name='message'
+								value={fields.message}
+								onChange={updateField}
+								maxLength={4000}
 								placeholder='Enter your message here.'
 								required
 								className={clsx(
@@ -131,6 +173,8 @@ export default function ContactPage({sendEmail}) {
 								<Select
 									id='services'
 									name='services'
+									value={fields.services}
+									onChange={updateField}
 									required
 									className={clsx(
 										'mt-3 block w-full appearance-none rounded-lg border-none bg-white/5 py-1.5 px-3 text-sm/6 text-white',
@@ -149,11 +193,20 @@ export default function ContactPage({sendEmail}) {
 								/>
 							</div>
 						</Field>
-						<Button
-							type='submit'
-							className='rounded bg-color1 py-2 px-4 text-sm text-white hover:bg-color3 ease-in-out duration-200'>
-							Let&apos;s get well!
-						</Button>
+						<SubmitButton />
+						{state.status === 'sent' && (
+							<p role='status' className='text-sm text-white'>Thanks! Your message was sent.</p>
+						)}
+						{state.status === 'invalid' && (
+							<p role='alert' className='text-sm text-white'>Please check the required fields and try again.</p>
+						)}
+						{state.status === 'unavailable' && (
+							<p role='alert' className='text-sm text-white'>
+								Your message couldn’t be sent. Please try again, or{' '}
+								<a href='tel:+12097518676' className='underline'>call</a> or{' '}
+								<a href='sms:+12097518676' className='underline'>text (209) 751-8676</a>.
+							</p>
+						)}
 					</Fieldset>
 				</form>
 			</section>
@@ -225,27 +278,15 @@ export default function ContactPage({sendEmail}) {
 						</ul>
 					</div>
 				</div>
-				<h3 className='text-color1 text-3xl lg:text-4xl text-center pt-5'>
-					Business Hours
-				</h3>
-				<div className='max-w-screen-sm mx-auto text-center'>
-					<p className='border border-color1 text-color1 py-1 text-sm rounded-full uppercase'>
-						by appointment only
+				<div id='appointments' className='max-w-screen-sm mx-auto text-center space-y-2'>
+					<h3 className='text-color1 text-3xl lg:text-4xl'>Appointments</h3>
+					<p>Appointments are available Thursdays and Fridays.</p>
+					<p>
+						<a className='text-color1 underline' href='tel:+12097518676'>Call</a>
+						{' or '}
+						<a className='text-color1 underline' href='sms:+12097518676'>text</a>
+						{' (209) 751-8676 to schedule directly.'}
 					</p>
-					<div className='my-5'>
-						<p>Monday: Closed</p>
-						<p>Tuesday & Thursday: 9AM - 1PM</p>
-						<p>Wednesday & Friday: 9AM - 5PM</p>
-					</div>
-					<p className='italic'>Weekend appointments available upon request.</p>
-					<Link
-						href='https://squareup.com/appointments/book/k5xabxhqoc83g2/L5QGYQW5FHNP6/start'
-						target='_blank'
-						className=''>
-						<button className='mt-5 px-4 py-2 border border-3 border-color1 bg-color1 text-white text-sm text-center hover:bg-transparent hover:border-color1 hover:text-color1 ease-in-out duration-200'>
-							BOOK YOUR APPOINTMENT TODAY
-						</button>
-					</Link>
 				</div>
 			</section>
 		</main>

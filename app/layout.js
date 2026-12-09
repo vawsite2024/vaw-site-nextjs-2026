@@ -1,3 +1,4 @@
+import AppointmentNotice from "./components/AppointmentNotice";
 import NavBar from "./components/NavBar";
 import Footer from "./components/Footer";
 import "./globals.css";
@@ -14,6 +15,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className="">
         <NavBar />
+        <AppointmentNotice />
         {children}
         <Footer />
       </body>

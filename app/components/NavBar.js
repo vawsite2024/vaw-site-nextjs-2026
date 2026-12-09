@@ -83,15 +83,6 @@ export default function NavBar() {
 					<Link href='/faq' className={linkStyle}>
 						FAQ
 					</Link>
-					<div className='hidden lg:block'>
-						<Link
-							href='https://squareup.com/appointments/book/k5xabxhqoc83g2/L5QGYQW5FHNP6/start'
-							target='_blank'>
-							<button className='py-2 px-5 rounded-lg border border-3 border-white bg-color1 text-white hover:bg-white hover:border-color1 hover:text-color1 ease-in-out duration-200'>
-								BOOK NOW
-							</button>
-						</Link>
-					</div>
 
 					{/* menu for mobile and tablet widths */}
 					<Menu
@@ -168,13 +159,6 @@ export default function NavBar() {
 								<MenuItem>
 									<Link href='/faq' className={linkStyleMenu}>
 										FAQ
-									</Link>
-								</MenuItem>
-								<MenuItem>
-									<Link
-										href='https://squareup.com/appointments/book/k5xabxhqoc83g2/L5QGYQW5FHNP6/start'
-										className='text-center p-2 ml-10 rounded-lg border border-3 border-white bg-color1 text-white text-sm hover:bg-white hover:border-color1 hover:text-color1 ease-in-out duration-200'>
-										BOOK NOW
 									</Link>
 								</MenuItem>
 							</MenuItems>

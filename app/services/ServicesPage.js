@@ -89,15 +89,9 @@ export default function ServicesPage() {
             <p>Are you ready to embark on a</p>
             <p>new path towards relief?</p>
           </div>
-          <button className="mx-auto px-5 py-2 rounded-lg border border-3 border-color1 bg-color1 text-white text-lg hover:bg-white hover:border-color hover:text-color1 ease-in-out duration-200">
-            <Link
-              href="https://squareup.com/appointments/book/k5xabxhqoc83g2/L5QGYQW5FHNP6/start"
-              target="_blank"
-              className=""
-            >
-              Click here to setup your first visit!
-            </Link>
-          </button>
+          <Link href="/contact#appointments" className="mx-auto text-center text-color1 underline underline-offset-4">
+            Find out how to reach us
+          </Link>
         </div>
       </section>
     </main>
